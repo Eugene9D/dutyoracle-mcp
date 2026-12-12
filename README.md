@@ -1,6 +1,7 @@
 # dutyoracle-mcp - Official MCP Server for 2026 USITC 10-Digit HTS & Chapter 99 Landed Tariff Stacks
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.dutyoracle%2Fdutyoracle-4875ff)](https://registry.modelcontextprotocol.io/v0.1/servers?search=dutyoracle)
+[![dutyoracle-mcp MCP server](https://glama.ai/mcp/servers/Eugene9D/dutyoracle-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Eugene9D/dutyoracle-mcp)
 [![Live Endpoint](https://img.shields.io/badge/Streamable_HTTP-dutyoracle.com%2Fmcp-20c997)](https://dutyoracle.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -34,6 +35,15 @@ Pull live USITC landed-duty calculations directly into your SKU margin or PO wor
 ```excel
 =IMPORTDATA("https://dutyoracle.com/v1/sheets/duty?hts=8507600010&origin=CN&value=10000")
 ```
+
+
+## Glama MCP Directory & Online Inspector
+
+[![dutyoracle-mcp MCP server](https://glama.ai/mcp/servers/Eugene9D/dutyoracle-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Eugene9D/dutyoracle-mcp)
+
+Browse **DutyOracle** on Glama ([MCP Server Listing](https://glama.ai/mcp/servers/Eugene9D/dutyoracle-mcp) | [Remote Connector Listing](https://glama.ai/mcp/connectors/com.dutyoracle/dutyoracle)) where you can:
+- Inspect every tool schema, safety annotation, and live quality score before installing.
+- Test the live server online in your browser using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 

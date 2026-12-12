@@ -1,0 +1,299 @@
+{
+  "name": "DutyOracle",
+  "operator": "Play Rockets LLC",
+  "description": "Cited US customs rulings and landed duty oracle for agents: USITC 10-digit HTS lines, Chapter 99 / Section 301 surcharges, MPF and HMF from a dated 2026 CBP fee schedule, CBP CROSS ruling citations and Federal Register tariff drift. Paid dossiers are Ed25519-signed receipts verifiable offline. $1.50 per SKU over HTTP 402 (USDC on Base or Solana) or a Stripe-issued API key. Research support, not customs brokerage.",
+  "homepage": "https://dutyoracle.com/",
+  "resources": [
+    {
+      "method": "POST",
+      "url": "https://dutyoracle.com/v1/dossier",
+      "price": "1.50",
+      "content_type": "application/json",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "hts_code": {
+            "type": "string"
+          },
+          "customs_value": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "entry_date": {
+            "type": "string"
+          },
+          "general_rate": {
+            "type": "string"
+          },
+          "quantities": {
+            "type": "object"
+          },
+          "entry_type": {
+            "enum": [
+              "formal",
+              "informal"
+            ]
+          },
+          "transport_mode": {
+            "enum": [
+              "ocean",
+              "air",
+              "truck",
+              "rail",
+              "mail"
+            ]
+          },
+          "chapter99_headings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schedule_exceptions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "mpf",
+                "hmf",
+                "section_301_note52",
+                "section_122"
+              ]
+            }
+          },
+          "informal_filing": {
+            "enum": [
+              "automated",
+              "manual_not_cbp",
+              "manual_cbp"
+            ]
+          },
+          "manual_entry": {
+            "type": "boolean"
+          },
+          "apply_official_schedule": {
+            "type": "boolean"
+          },
+          "surcharges": {
+            "type": "array"
+          },
+          "mpf": {
+            "type": "object"
+          },
+          "freight": {
+            "type": "string"
+          },
+          "insurance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hts_code",
+          "customs_value",
+          "origin",
+          "entry_date"
+        ]
+      },
+      "request_example": {
+        "hts_code": "8507600010",
+        "customs_value": "10000",
+        "origin": "CN",
+        "entry_date": "2026-12-11",
+        "transport_mode": "ocean",
+        "chapter99_headings": [
+          "9903.88.15"
+        ]
+      },
+      "response": "Ed25519-signed JSON receipt (verify with the key at /.well-known/playrockets-signing-key.json)"
+    },
+    {
+      "method": "POST",
+      "url": "https://dutyoracle.com/v1/batch",
+      "price": "29.00",
+      "content_type": "application/json",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "csv": {
+            "type": "string",
+            "description": "CSV with hts_code, customs_value, origin, entry_date; up to 50 rows"
+          }
+        },
+        "required": [
+          "csv"
+        ]
+      },
+      "response": "Array of Ed25519-signed dossiers"
+    },
+    {
+      "method": "POST",
+      "url": "https://dutyoracle.com/mcp",
+      "jsonrpc_method": "tools/call",
+      "tool": "get_hts_dossier",
+      "price": "1.50",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "hts_code": {
+            "type": "string"
+          },
+          "customs_value": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "entry_date": {
+            "type": "string"
+          },
+          "general_rate": {
+            "type": "string"
+          },
+          "quantities": {
+            "type": "object"
+          },
+          "entry_type": {
+            "enum": [
+              "formal",
+              "informal"
+            ]
+          },
+          "transport_mode": {
+            "enum": [
+              "ocean",
+              "air",
+              "truck",
+              "rail",
+              "mail"
+            ]
+          },
+          "chapter99_headings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schedule_exceptions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "mpf",
+                "hmf",
+                "section_301_note52",
+                "section_122"
+              ]
+            }
+          },
+          "informal_filing": {
+            "enum": [
+              "automated",
+              "manual_not_cbp",
+              "manual_cbp"
+            ]
+          },
+          "manual_entry": {
+            "type": "boolean"
+          },
+          "apply_official_schedule": {
+            "type": "boolean"
+          },
+          "surcharges": {
+            "type": "array"
+          },
+          "mpf": {
+            "type": "object"
+          },
+          "freight": {
+            "type": "string"
+          },
+          "insurance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hts_code",
+          "customs_value",
+          "origin",
+          "entry_date"
+        ]
+      }
+    }
+  ],
+  "payment": {
+    "protocol": "x402/1.0",
+    "status_code": 402,
+    "asset": "USDC",
+    "networks": [
+      {
+        "network": "base-mainnet",
+        "chain_id": 8453,
+        "asset_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "proof": "0x-prefixed 64-hex transaction hash",
+        "verification": "eth_getTransactionReceipt, USDC Transfer log to pay_to"
+      },
+      {
+        "network": "solana-mainnet",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "proof": "base58 transaction signature",
+        "verification": "getTransaction, USDC balance delta of the treasury owner"
+      }
+    ],
+    "pay_to": "returned live in the HTTP 402 challenge body (pay_to and accepted_chains); null until the treasury wallet is configured",
+    "proof": {
+      "header": "X-Payment-TxHash",
+      "alternates": [
+        "X-Payment"
+      ],
+      "replay_protection": "each transaction is redeemable once across all Play Rockets services"
+    },
+    "settlement_order": "The deliverable is built before settlement, so invalid requests never consume a payment",
+    "fiat_alternative": {
+      "checkout": "https://dutyoracle.com/v1/billing/checkout",
+      "fulfill": "https://dutyoracle.com/v1/billing/fulfill",
+      "plans": [
+        {
+          "plan": "batch_audit",
+          "price_usd": "29.00",
+          "billing": "one_time",
+          "name": "DutyOracle 50-SKU CSV Batch Audit",
+          "description": "One signed research-dossier batch for up to 50 SKUs. Research support, not a binding classification or customs brokerage."
+        },
+        {
+          "plan": "drift_monitor",
+          "price_usd": "129.00",
+          "billing": "monthly",
+          "name": "DutyOracle Federal Register Tariff-Drift Monitor",
+          "description": "On-demand signed tariff-drift reports for a watchlist of up to 50 HTS codes, built from ingested Federal Register notices. Billed monthly; cancel any time."
+        }
+      ]
+    }
+  },
+  "free_tier": {
+    "method": "GET",
+    "url": "https://dutyoracle.com/v1/hts/preview?q=<product or HTS>&origin=<ISO2>&value=<USD>&mode=ocean",
+    "returns": "HTS candidates, itemized duty stack (Chapter 99, MPF, HMF) with citations, CBP rulings, Federal Register drift, unsigned receipt preview hash",
+    "rate_limit_per_minute": 120
+  },
+  "mcp": {
+    "url": "https://dutyoracle.com/mcp",
+    "tools": [
+      "get_hts_dossier",
+      "compute_landed_duty_stack"
+    ]
+  },
+  "discovery": {
+    "agent_card": "https://dutyoracle.com/.well-known/agent.json",
+    "llms_txt": "https://dutyoracle.com/llms.txt",
+    "sitemap": "https://dutyoracle.com/sitemap.xml",
+    "directory": "https://dutyoracle.com/directory",
+    "openapi": "https://dutyoracle.com/openapi.json",
+    "signing_key": "https://dutyoracle.com/.well-known/playrockets-signing-key.json"
+  }
+}

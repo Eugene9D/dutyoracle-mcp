@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dutyoracle": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:Eugene9D/dutyoracle-mcp"
+      ]
+    }
+  }
+}

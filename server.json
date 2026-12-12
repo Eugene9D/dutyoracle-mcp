@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Eugene9D/dutyoracle",
+  "title": "DutyOracle",
+  "description": "2026 US HTS landed duty stacks with Chapter 99 surcharges, MPF/HMF fees and signed HTS dossiers.",
+  "version": "1.0.0",
+  "websiteUrl": "https://dutyoracle.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dutyoracle.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional Stripe-issued API key for paid HTS dossiers.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-Payment-TxHash",
+          "description": "Optional x402 proof: Base or Solana USDC transaction for a 1.50 USD HTS dossier.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "dutyoracle-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PLAYROCKETS_API_KEY",
+          "description": "Optional Stripe-issued API key, forwarded as X-API-Key.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X_PAYMENT_PROOF",
+          "description": "Optional x402 Base or Solana USDC transaction, forwarded as X-Payment-TxHash.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

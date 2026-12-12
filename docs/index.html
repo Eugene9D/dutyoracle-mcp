@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 USITC 10-Digit HTS & Chapter 99 Section 301 Landed Tariff Calculator | DutyOracle</title>
+  <meta name="description" content="Deterministic 2026 USITC HTS Rev. 7 landed-duty stack calculator with Chapter 99 Section 301/232 surcharges, MPF/HMF fees, CBP CROSS rulings, and Official MCP server.">
+  <link rel="canonical" href="https://eugene9d.github.io/dutyoracle-mcp/">
+  <meta property="og:title" content="2026 USITC 10-Digit HTS & Chapter 99 Section 301 Landed Tariff Calculator | DutyOracle">
+  <meta property="og:description" content="Deterministic 2026 USITC HTS Rev. 7 landed-duty stack calculator with Chapter 99 Section 301/232 surcharges, MPF/HMF fees, CBP CROSS rulings, and Official MCP server.">
+  <meta property="og:image" content="https://dutyoracle.com/assets/og.jpg">
+  <meta property="og:url" content="https://eugene9d.github.io/dutyoracle-mcp/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DutyOracle MCP & 2026 USITC HTS Tariff Stack Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, macOS, Linux, Windows", "url": "https://dutyoracle.com", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+    :root {
+      --bg: #111214;
+      --panel: #191a1d;
+      --panel-2: #202227;
+      --border: #303135;
+      --text: #f4f5f8;
+      --muted: #9ca0ab;
+      --accent: #4875ff;
+      --accent-hover: #5e86ff;
+      --green: #20c997;
+      --amber: #f59f00;
+      --red: #ff6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: rgba(17, 18, 20, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      background: var(--panel);
+    }
+    .pill:hover { color: var(--text); border-color: var(--accent); }
+    .pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .hero { padding: 64px 0 40px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      padding: 5px 10px;
+      border: 1px solid rgba(72, 117, 255, 0.35);
+      border-radius: 4px;
+      background: rgba(72, 117, 255, 0.08);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 1.06;
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+    .sub { color: var(--muted); font-size: 18px; max-width: 740px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; padding: 36px 0; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .card p.hint { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, .btn {
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button:hover, .btn:hover { background: var(--accent-hover); }
+    .btn.secondary { background: var(--panel-2); border-color: var(--border); color: var(--text); }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.2px;
+      color: #d6deeb;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wedge-list { display: grid; gap: 10px; margin-top: 16px; }
+    .wedge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .wedge:hover { border-color: var(--accent); }
+    .wedge span.tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--green); }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--text); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://dutyoracle.com"><span class="dot"></span> DutyOracle <span style="color:var(--muted);font-weight:500;">/ Open MCP &amp; Live Diagnostic</span></a>
+      <div class="nav-links">
+        <a class="pill" href="https://github.com/Eugene9D/dutyoracle-mcp">GitHub Repo</a>
+        <a class="pill" href="https://dutyoracle.com/agent">[ HUMAN | AGENT ] Spec</a>
+        <a class="pill primary" href="https://dutyoracle.com">Launch Full Platform &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Official MCP Registry Verified: com.dutyoracle/dutyoracle@1.0.0</div>
+      <h1>Deterministic 2026 USITC 10-Digit HTS + Chapter 99 Landed-Duty Stacks.</h1>
+      <p class="sub">Stop guessing landed margins from stale spreadsheets. Compute exact Column 1 + Chapter 99 Section 301/232 + MPF/HMF duty stacks with CBP CROSS ruling citations and Ed25519-signed dossiers.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://dutyoracle.com">Calculate Landed Duty Stack on DutyOracle.com</a>
+        <a class="btn secondary" href="https://github.com/Eugene9D/dutyoracle-mcp/releases/latest">Download v1.0.0 Release Bundle</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Instant Landed-Cost & MPF/HMF Estimator + Deep-Link Launcher</h2>
+        <p class="hint">Preview Merchandising Processing Fee (MPF 0.3464%, min $32.71 / max $634.62) + Harbor Maintenance Fee (HMF 0.125%) and jump straight into the live USITC Rev. 7 + Chapter 99 stack calculator.</p>
+        
+        <label>10-Digit USITC HTS Code</label>
+        <input id="htsInput" value="8507.60.00.10" placeholder="e.g. 8507.60.00.10 (Lithium-ion batteries)">
+        <label>Country of Origin (ISO-2) &amp; Ocean/Air Mode</label>
+        <select id="originInput">
+          <option value="CN">CN - China (Section 301 + Ch. 99 Stack Check)</option>
+          <option value="VN">VN - Vietnam</option>
+          <option value="MX">MX - Mexico</option>
+          <option value="DE">DE - Germany</option>
+        </select>
+        <label>Entered Customs Value (USD)</label>
+        <input id="valInput" type="number" value="25000">
+        <div class="btn-row">
+          <button type="button" onclick="calcPreview()">Preview Entry Fees &amp; Chapter 99 Link</button>
+          <button type="button" class="btn secondary" onclick="openFullDuty()">Open Signed USITC Stack &rarr;</button>
+        </div>
+        
+        <div style="margin-top:16px;">
+          <label>Live Output / Signed Evidence Preview</label>
+          <pre id="out">Select an HTS code, origin country, and shipment CIF value to preview CBP entry fees and launch the full Chapter 99 stack.</pre>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:20px;align-content:start;">
+        <div class="card">
+          <h2>1-Command Agent Install (MCP + x402)</h2>
+          <p class="hint">Connect Claude Code, Cursor, Windsurf, ChatGPT Actions, or any MCP client via Streamable HTTP or zero-dependency npx stdio bridge.</p>
+          <label>Streamable HTTP (Zero Install)</label>
+          <pre>https://dutyoracle.com/mcp</pre>
+          <label style="margin-top:12px;">Claude Code / Cursor CLI</label>
+          <pre>claude mcp add dutyoracle -- npx -y github:Eugene9D/dutyoracle-mcp</pre>
+          <label style="margin-top:12px;">Google Sheets / Excel Live Formula</label>
+          <pre>=IMPORTDATA("https://dutyoracle.com/v1/sheets/duty?hts=8507600010&origin=CN&value=10000")</pre>
+        </div>
+
+        <div class="card">
+          <h2>Free Production Tools &amp; Workflow Wedges</h2>
+          <div class="wedge-list">
+            
+        <a class="wedge" href="https://dutyoracle.com/migration"><span>USITC 2026 Rev. 7 Edition Diff + Excel Power Query CSV</span><span class="tag">EXCEL FEED</span></a>
+        <a class="wedge" href="https://dutyoracle.com/shopify-hs-validator"><span>6-Digit Shopify HS Export &rarr; 10-Digit HTS Expander</span><span class="tag">FREE TOOL</span></a>
+        <a class="wedge" href="https://dutyoracle.com/quote-ceiling"><span>Blind Landed-Cost Ceiling Supplier RFQ Link</span><span class="tag">PROCUREMENT</span></a>
+        <a class="wedge" href="https://dutyoracle.com/cite/N330013/8507.60.00.90.ris"><span>Self-Warning CBP Ruling Zotero / RIS Citation</span><span class="tag">.RIS EXPORT</span></a>
+        
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>Operated by Play Rockets LLC (San Francisco, CA) - Ed25519 Signed Evidence &amp; Dual-Rail Settlement (Stripe + Base/Solana x402 USDC).</div>
+    <div>
+      <a href="https://dutyoracle.com">DutyOracle</a> &middot;
+      <a href="https://dutyoracle.com/llms.txt">llms.txt</a> &middot;
+      <a href="https://dutyoracle.com/.well-known/x402.json">x402.json</a> &middot;
+      <a href="https://github.com/Eugene9D/dutyoracle-mcp">MIT Source</a>
+    </div>
+  </footer>
+  <script>
+  
+        function calcPreview() {
+          const hts = (document.getElementById('htsInput').value || '').trim();
+          const origin = document.getElementById('originInput').value;
+          const val = Math.max(0, Number(document.getElementById('valInput').value || 0));
+          const mpfRaw = val * 0.003464;
+          const mpf = val > 2500 ? Math.min(634.62, Math.max(32.71, mpfRaw)) : 0;
+          const hmf = val * 0.00125;
+          document.getElementById('out').textContent = JSON.stringify({
+            hts_code: hts,
+            origin_country: origin,
+            customs_value_usd: val,
+            cbp_mpf_ocean_formal_usd: Number(mpf.toFixed(2)),
+            cbp_hmf_ocean_usd: Number(hmf.toFixed(2)),
+            chapter_99_warning: origin === 'CN' ? 'China origin triggers Chapter 99 Section 301 / IEEPA surcharge check - inspect exact active headings on DutyOracle.com' : 'Verify Column 1 + Chapter 99 exclusions on DutyOracle.com',
+            live_stack_url: 'https://dutyoracle.com/?hts=' + encodeURIComponent(hts) + '&origin=' + origin + '&value=' + val
+          }, null, 2);
+        }
+        function openFullDuty() {
+          const hts = (document.getElementById('htsInput').value || '').trim();
+          const origin = document.getElementById('originInput').value;
+          const val = document.getElementById('valInput').value || '10000';
+          window.open('https://dutyoracle.com/?hts=' + encodeURIComponent(hts) + '&origin=' + origin + '&value=' + encodeURIComponent(val) + '&utm_source=github_pages', '_blank');
+        }
+        
+  </script>
+</body>
+</html>

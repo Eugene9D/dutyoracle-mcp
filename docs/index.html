@@ -261,14 +261,14 @@
             cbp_mpf_ocean_formal_usd: Number(mpf.toFixed(2)),
             cbp_hmf_ocean_usd: Number(hmf.toFixed(2)),
             chapter_99_warning: origin === 'CN' ? 'China origin triggers Chapter 99 Section 301 / IEEPA surcharge check - inspect exact active headings on DutyOracle.com' : 'Verify Column 1 + Chapter 99 exclusions on DutyOracle.com',
-            live_stack_url: 'https://dutyoracle.com/?hts=' + encodeURIComponent(hts) + '&origin=' + origin + '&value=' + val
+            live_stack_url: 'https://dutyoracle.com/hts/' + encodeURIComponent(hts) + '&origin=' + origin + '&value=' + val
           }, null, 2);
         }
         function openFullDuty() {
           const hts = (document.getElementById('htsInput').value || '').trim();
           const origin = document.getElementById('originInput').value;
           const val = document.getElementById('valInput').value || '10000';
-          window.open('https://dutyoracle.com/?hts=' + encodeURIComponent(hts) + '&origin=' + origin + '&value=' + encodeURIComponent(val) + '&utm_source=github_pages', '_blank');
+          window.open('https://dutyoracle.com/hts/' + encodeURIComponent(hts) + '&origin=' + origin + '&value=' + encodeURIComponent(val) + '&utm_source=github_pages', '_blank');
         }
         
   </script>

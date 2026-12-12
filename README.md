@@ -25,7 +25,7 @@ Or connect directly over Streamable HTTP: `https://dutyoracle.com/mcp`.
 | Tool | Cost | Description |
 |------|------|-------------|
 | `plan_evidence` | **Free** | Generates an Ed25519-signed 15-minute spend-approval quote for autonomous procurement agents. |
-| `compute_landed_duty_stack` | `$1.50` USDC `x402` (Base/Solana) or Stripe API key | Full deterministic Column 1 + Chapter 99 Section 301/232 + MPF/HMF duty calculation with signed audit dossier. |
+| `compute_landed_duty_stack` | **Free** | Full deterministic Column 1 + Chapter 99 Section 301/232 + MPF/HMF duty calculation with signed audit dossier. |
 | `get_hts_dossier` | `$1.50` USDC `x402` or Stripe API key | Complete 10-digit USITC Rev. 7 heading dossier + CBP CROSS rulings + Federal Register citations. |
 
 ## Google Sheets & Excel Formula (`=IMPORTDATA`)
